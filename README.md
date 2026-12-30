@@ -1,5 +1,37 @@
 # Javis 🥔
 
+## 今天先做哪件事？
+
+**[Javis 个人助理](javis/SKILL.md)** 可以把不同项目里的个人待办放在一起。比如在项目 A 说「Javis，记下周五前核对发布清单」，到了项目 B 再问「Javis，今天先做什么？」。简报按逾期、今天、未来和未定日期排列。
+
+### 安装到 Codex
+
+使用 Python 3.10+，从当前源码安装。仓库内的 Javis-GitHub.zip 是早期工程版快照，不含个人助理。
+
+```sh
+git clone https://github.com/Ryan-99/Javis.git
+cd Javis
+python test_personal.py
+python install.py
+```
+
+安装器把独立的 javis 目录复制到 ~/.agents/skills/javis，遇到同名目录会停止。重新启动 Codex，在新会话中试试「$javis 给我今天的待办简报」。也可把 javis 文件夹复制到支持 SKILL.md 的宿主技能目录。原来的 javis-stack 工程指令可独立使用。
+
+个人待办保存在 ~/.javis-personal/tasks.sqlite3，明文、同一系统用户跨项目共享。相同标题和日期的未完成事项自动去重。完成后保留记录。卸载技能不会清空数据。不要录入秘密。工具不会后台提醒、自动发信或同步云端。
+
+### 不开模型也能实测
+
+在仓库根目录执行。第一条会写入一条本机待办，完成时把最后一行的 1 换成刚返回的编号。
+
+```sh
+python javis/scripts/tasks.py add -- "核对发布清单"
+python javis/scripts/tasks.py brief
+python javis/scripts/tasks.py done 1
+```
+
+## 工程版的午夜故事
+
+
 **凌晨两点，AI 说「快了 20 倍」。你终于可以放心睡了吗？**
 
 > 你：等等，新版返回了几条数据？  
