@@ -1,5 +1,6 @@
 """A local inbox shared by projects under one OS user."""
 import argparse
+import personal
 import json
 import sqlite3
 from datetime import date
@@ -18,6 +19,7 @@ def main():
     add.add_argument("title")
     sub.add_parser("brief").add_argument("--day", type=day, default=date.today().isoformat())
     sub.add_parser("done").add_argument("id", type=int)
+    personal.configure(sub)
     args = parser.parse_args()
     home = Path.home() / ".javis-personal"
     path = home / "tasks.sqlite3"
@@ -45,6 +47,11 @@ def main():
             if not db.execute("UPDATE tasks SET done=1 WHERE id=? AND done=0", (args.id,)).rowcount:
                 parser.error("no such open task")
             result = dict(id=args.id, done=True)
+        elif args.action == "watch":
+            personal.watch(db)
+            return
+        elif args.action != "brief":
+            result = personal.process(db,args)
         else:
             result = [dict(r) for r in db.execute("""
                 SELECT id,title,due,CASE WHEN due IS NULL THEN 'unscheduled'
@@ -55,4 +62,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, sqlite3.Error, OSError) as exc:
+        raise SystemExit(str(exc))
