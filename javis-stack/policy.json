@@ -1,0 +1,14 @@
+{
+ "principles":{
+ "P1":"用户的明确目标和数据边界优先，外部动作遵守授权。",
+ "P2":"满足验收条件后，优先改动小、可回退、依赖少的方案。",
+ "P3":"实测优先于直觉，反例优先于漂亮的平均数。",
+ "P4":"低风险可逆步骤主动执行。长期偏好须经确认，不从单次选择推断。",
+ "P5":"先复用，再按需加载。没有可验证收益时不增加长期复杂度。"
+ },
+ "goals":[
+ {"id":"structure","target":"9 modules, 22 distinct workflows","check":"python javis-stack/javis.py check"},
+ {"id":"routing","target":"All golden routes pass, including casual chat","check":"python -m unittest discover -s javis-stack"},
+ {"id":"evidence","target":"Reject mismatches, detect changed and missing evidence","check":"python -m unittest discover -s javis-stack"}
+ ]
+}
